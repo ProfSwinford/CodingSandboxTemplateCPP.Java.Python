@@ -20,7 +20,11 @@
         // would otherwise prompt to open the parent repository on every start.
         "git.openRepositoryInParentFolders": "never",
 
-        "C_Cpp.debugShortcut": false,
+        // Keep the editor-title play button. With a launch.json present,
+        // cpptools reads OUR "Debug" configuration from it instead of
+        // improvising a single-file build -- which is what produced the
+        // "undefined reference" errors when launch.json was missing.
+        "C_Cpp.debugShortcut": true,
         "C_Cpp.default.compilerPath": "/usr/bin/g++",
         "C_Cpp.default.cppStandard": "c++17",
         "C_Cpp.default.includePath": ["${workspaceFolder}/**"],
