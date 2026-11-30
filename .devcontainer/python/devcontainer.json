@@ -15,6 +15,10 @@
       "settings": {
         "terminal.integrated.defaultProfile.linux": "bash",
 
+        // The workspace root is below the repo root, so the Git extension
+        // would otherwise prompt to open the parent repository on every start.
+        "git.openRepositoryInParentFolders": "never",
+
         "python.defaultInterpreterPath": "/usr/bin/python3",
         "python.terminal.executeInFileDir": true,
 

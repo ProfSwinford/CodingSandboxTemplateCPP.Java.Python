@@ -56,6 +56,10 @@
   // --- Workspace --------------------------------------------------------
   "terminal.integrated.defaultProfile.linux": "bash",
 
+  // The workspace root is below the repo root, so the Git extension would
+  // otherwise prompt to open the parent repository on every start.
+  "git.openRepositoryInParentFolders": "never",
+
   // The editor root is student/, so .devcontainer and the repo-level files
   // are already out of reach. This just hides what is left: this .vscode
   // folder and build output. Students see cpp/, java/, python/ and README.md.
