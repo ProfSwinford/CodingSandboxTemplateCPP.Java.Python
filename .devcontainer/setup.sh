@@ -65,10 +65,11 @@ fi
 # ---------------------------------------------------------------------------
 # 3. Python packages (independent of everything above)
 # ---------------------------------------------------------------------------
-# Checked in both places, so this keeps working if the workspace root is moved
-# one level deeper into student/ (see "Opening one level deeper" in README).
+# Checked at several depths, because workspaceFolder varies by config:
+#   student/            (default view)      -> ../requirements.txt
+#   student/<assignment> (assignment views) -> ../../requirements.txt
 REQ=""
-for CANDIDATE in requirements.txt ../requirements.txt; do
+for CANDIDATE in requirements.txt ../requirements.txt ../../requirements.txt; do
   if [ -f "$CANDIDATE" ] && grep -qEv '^[[:space:]]*(#|$)' "$CANDIDATE"; then
     REQ="$CANDIDATE"
     break

@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build",
+      "detail": "Compiles every .cpp in this assignment folder into build/app",
+      "type": "shell",
+      "command": "mkdir -p build && g++ -g -Wall -Wextra -std=c++17 -I. $(find . -name '*.cpp' -not -path './build/*') -o build/app",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "shell": { "executable": "/bin/bash", "args": ["-c"] }
+      },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"],
+      "presentation": { "reveal": "silent", "clear": true }
+    },
+    {
+      "label": "Run",
+      "type": "shell",
+      "command": "./build/app",
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "Build",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
+    }
+  ]
+}

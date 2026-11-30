@@ -9,19 +9,28 @@ This file is for you, the instructor. Students read `student/README.md`.
 ## Layout
 
 ```
-.devcontainer/        image + setup (students never see this)
-  Dockerfile
-  devcontainer.json
-  setup.sh
-student/              <- the editor opens HERE
-  .vscode/            tasks, launch, settings  (hidden from students)
-  cpp/                every .cpp compiled together -> student/build/cpp/app
-  java/               every .java compiled together -> student/build/java/
-  python/             entry point main.py
-  README.md           student-facing instructions
-.vscode/              fallback only (see below)
-requirements.txt      optional Python packages
+.devcontainer/
+  Dockerfile              shared image, used by every config
+  setup.sh                shared setup, used by every config
+  devcontainer.json       default  -> opens student/      (all assignments)
+  cpp/devcontainer.json   assignment -> opens student/cpp
+  java/devcontainer.json  assignment -> opens student/java
+  python/devcontainer.json assignment -> opens student/python
+student/
+  .vscode/                config for the "all assignments" view
+  README.md               student-facing overview
+  cpp/                    assignment: every .cpp here compiled -> build/app
+    .vscode/              C++ tasks + launch only
+  java/                   assignment: every .java here compiled -> build/
+    .vscode/              Java tasks + launch only
+  python/                 assignment: entry point main.py
+    .vscode/              Python tasks + launch only
+.vscode/                  fallback only (see below)
+requirements.txt          optional Python packages
 ```
+
+Each assignment folder is self-contained: its `.vscode` uses paths relative to
+itself, so `${workspaceFolder}` is the assignment, not the repo.
 
 `workspaceFolder` in `.devcontainer/devcontainer.json` points the editor at
 `student/`, so students cannot navigate above it and never see
@@ -30,6 +39,56 @@ four things: `cpp/`, `java/`, `python/` and `README.md`.
 
 Add files and subfolders freely inside the language folders — the builds glob
 recursively, so nothing needs reconfiguring.
+
+## Per-assignment links for your LMS
+
+Each link opens a codespace scoped to one assignment folder. The only thing
+that differs is `devcontainer_path`.
+
+**Everything (your view):**
+```
+https://codespaces.new/ProfSwinford/CodingSandboxTemplateCPP.Java.Python
+```
+
+**C++ assignment:**
+```
+https://codespaces.new/ProfSwinford/CodingSandboxTemplateCPP.Java.Python?devcontainer_path=.devcontainer%2Fcpp%2Fdevcontainer.json
+```
+
+**Java assignment:**
+```
+https://codespaces.new/ProfSwinford/CodingSandboxTemplateCPP.Java.Python?devcontainer_path=.devcontainer%2Fjava%2Fdevcontainer.json
+```
+
+**Python assignment:**
+```
+https://codespaces.new/ProfSwinford/CodingSandboxTemplateCPP.Java.Python?devcontainer_path=.devcontainer%2Fpython%2Fdevcontainer.json
+```
+
+The student opens the assignment folder as their editor root and sees only
+that assignment's files. Each config also installs **only** that language's
+extensions, so the C++ assignment never loads the Java language server.
+
+This guides what students see; it does not restrict access. The whole repo is
+still cloned into the codespace, so a student who opens a terminal and runs
+`cd ../java` will find the other assignments. That is the intended trade for
+keeping one repo per class.
+
+### Adding an assignment
+
+Three steps, no other files to touch:
+
+1. Make the folder: `student/<name>/`, with a `.vscode/tasks.json` and
+   `.vscode/launch.json` using paths relative to that folder
+   (copy from an existing assignment — `${workspaceFolder}` is the assignment
+   folder, not the repo).
+2. Copy `.devcontainer/<language>/devcontainer.json` to
+   `.devcontainer/<name>/devcontainer.json` and change `name` and the last
+   path segment of `workspaceFolder`.
+3. Post the link with `devcontainer_path=.devcontainer%2F<name>%2Fdevcontainer.json`.
+
+`Dockerfile` and `setup.sh` are shared by every config, so toolchains and
+Python packages stay in one place.
 
 ## Getting started
 

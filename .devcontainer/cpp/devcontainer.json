@@ -1,0 +1,38 @@
+{
+  // Assignment view: opens student/cpp only.
+  // Link: ?devcontainer_path=.devcontainer%2Fcpp%2Fdevcontainer.json
+  "name": "Assignment: C++",
+  "build": { "dockerfile": "../Dockerfile" },
+  "remoteUser": "vscode",
+
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/student/cpp",
+  "onCreateCommand": "tr -d '\\r' < ../../.devcontainer/setup.sh | bash",
+  "waitFor": "onCreateCommand",
+
+  "customizations": {
+    "vscode": {
+      // Only the C++ tooling, so no Java/Python language servers load.
+      "extensions": ["ms-vscode.cpptools"],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+
+        "C_Cpp.default.compilerPath": "/usr/bin/g++",
+        "C_Cpp.default.cppStandard": "c++17",
+        "C_Cpp.default.includePath": ["${workspaceFolder}/**"],
+
+        "files.exclude": { "**/.vscode": true, "build": true },
+
+        "chat.disableAIFeatures": true,
+        "chat.agent.enabled": false,
+        "chat.commandCenter.enabled": false,
+        "chat.extensionTools.enabled": false,
+        "chat.mcp.enabled": false,
+        "inlineChat.enabled": false,
+        "github.copilot.enable": { "*": false },
+        "github.copilot.chat.enabled": false,
+        "github.copilot.editor.enableAutoCompletions": false,
+        "github.copilot.nextEditSuggestions.enabled": false
+      }
+    }
+  }
+}

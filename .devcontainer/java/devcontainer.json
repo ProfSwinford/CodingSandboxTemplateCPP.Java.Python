@@ -1,0 +1,43 @@
+{
+  // Assignment view: opens student/java only.
+  // Link: ?devcontainer_path=.devcontainer%2Fjava%2Fdevcontainer.json
+  "name": "Assignment: Java",
+  "build": { "dockerfile": "../Dockerfile" },
+  "remoteUser": "vscode",
+
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/student/java",
+  "onCreateCommand": "tr -d '\\r' < ../../.devcontainer/setup.sh | bash",
+  "waitFor": "onCreateCommand",
+
+  "customizations": {
+    "vscode": {
+      "extensions": ["vscjava.vscode-java-pack"],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+
+        // "." because the workspace root IS the assignment folder.
+        "java.project.sourcePaths": ["."],
+        "java.project.outputPath": "build",
+        "java.project.referencedLibraries": ["lib/**/*.jar"],
+        "java.configuration.updateBuildConfiguration": "automatic",
+        "java.compile.nullAnalysis.mode": "automatic",
+        "java.debug.settings.console": "integratedTerminal",
+        "java.debug.settings.forceBuildBeforeLaunch": true,
+        "java.server.launchMode": "Standard",
+
+        "files.exclude": { "**/.vscode": true, "**/*.class": true, "build": true },
+
+        "chat.disableAIFeatures": true,
+        "chat.agent.enabled": false,
+        "chat.commandCenter.enabled": false,
+        "chat.extensionTools.enabled": false,
+        "chat.mcp.enabled": false,
+        "inlineChat.enabled": false,
+        "github.copilot.enable": { "*": false },
+        "github.copilot.chat.enabled": false,
+        "github.copilot.editor.enableAutoCompletions": false,
+        "github.copilot.nextEditSuggestions.enabled": false
+      }
+    }
+  }
+}
